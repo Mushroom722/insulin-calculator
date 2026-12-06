@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlucoSafe</title>
+  <style>
+    /* ---------- base ---------- */
+    :root {
+      --cream: #FAF6EF;
+      --ink: #1A1A1A;
+      --sidebar: #141414;
+      --border: #EFE9DD;
+      --grey: #8A8578;
+      --blush: #F7D6E4;
+      --blue: #CFE1F7;
+      --butter: #F8E9A8;
+      --mint: #D6EFD9;
+      --lilac: #E4DCF7;
+      --red: #D94040;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh
+    }
+
+    /* ---------- top bar ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px
+    }
+
+    .lang-select {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* ---------- layout ---------- */
+    .layout {
+      display: flex;
+      flex: 1;
+      gap: 24px;
+      padding: 0 24px 24px;
+      align-items: flex-start
+    }
+
+    .main {
+      flex: 1;
+      min-width: 0
+    }
+
+    /* ---------- sidebar ---------- */
+    .sidebar {
+      background: var(--sidebar);
+      border-radius: 24px;
+      padding: 20px 14px;
+      width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      color: #CFCBC2;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      text-align: left;
+      width: 100%;
+    }
+
+    .nav-item.active {
+      background: var(--blush);
+      color: #3A2A32
+    }
+
+    .nav-item svg {
+      width: 18px;
+      height: 18px;
+      flex: none
+    }
+
+    .sidebar-note {
+      margin-top: auto;
+      font-size: 11px;
+      color: #8A8578;
+      line-height: 1.5;
+      padding: 12px 8px 4px;
+    }
+
+    /* ---------- cards ---------- */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .pastel-pink {
+      background: var(--blush)
+    }
+
+    .pastel-blue {
+      background: var(--blue)
+    }
+
+    .pastel-yellow {
+      background: var(--butter)
+    }
+
+    .pastel-mint {
+      background: var(--mint)
+    }
+
+    .pastel-lilac {
+      background: var(--lilac)
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 8px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px
+    }
+
+    /* ---------- calculator grid ---------- */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px
+    }
+
+    @media(min-width:1100px) {
+      .calc-grid {
+        grid-template-columns: 300px 1fr 1fr
+      }
+    }
+
+    @media(min-width:901px) and (max-width:1099px) {
+      .calc-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .food-card {
+        grid-column: 1 / -1
+      }
+    }
+
+    /* ---------- form ---------- */
+    .field {
+      margin-bottom: 20px
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #5B5649;
+      margin-bottom: 6px
+    }
+
+    .field input[type=number],
+    .field input[type=text],
+    .field select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: 2px solid var(--lilac);
+      border-color: transparent
+    }
+
+    .big-input {
+      font-size: 28px !important;
+      font-weight: 700
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--grey);
+      margin-top: 6px
+    }
+
+    .toggle {
+      display: flex;
+      gap: 8px
+    }
+
+    .toggle button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #5B5649;
+    }
+
+    .toggle button.yes.active {
+      background: var(--mint);
+      color: #22452C;
+      border-color: transparent
+    }
+
+    .toggle button.no.active {
+      background: var(--blush);
+      color: #4A2A3A;
+      border-color: transparent
+    }
+
+    /* ---------- result ---------- */
+    .dose-number {
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1.1;
+      color: var(--ink)
+    }
+
+    .dose-unit {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--grey)
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--lilac);
+      color: #3A2A54;
+    }
+
+    .math-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14px;
+    }
+
+    .math-row:last-child {
+      border-bottom: none
+    }
+
+    .math-row .val {
+      font-weight: 700
+    }
+
+    .warning {
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 12px;
+      border: 1px solid transparent;
+    }
+
+    .warning-red {
+      background: #FBE3E3;
+      border-color: var(--red);
+      color: #7A2020
+    }
+
+    .warning-yellow {
+      background: var(--butter);
+      border-color: #E3CF6A;
+      color: #5C5220
+    }
+
+    .warning-blue {
+      background: var(--blue);
+      color: #2A3E5C
+    }
+
+    .warning-mint {
+      background: var(--mint);
+      color: #22452C
+    }
+
+    .disclaimer {
+      font-size: 11px;
+      color: var(--grey);
+      margin-top: 16px
+    }
+
+    /* ---------- food picker ---------- */
+    .drop {
+      border: 2px dashed #D8D0BF;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .drop img {
+      max-width: 100%;
+      max-height: 140px;
+      border-radius: 12px;
+      margin-bottom: 10px
+    }
+
+    .drop button {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: none;
+      background: var(--blue);
+      color: #2A3E5C;
+      cursor: pointer;
+    }
+
+    .drop-note {
+      font-size: 11px;
+      color: var(--grey);
+      margin-top: 10px;
+      line-height: 1.5
+    }
+
+    .food-search {
+      margin: 16px 0 8px
+    }
+
+    .food-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .food-row:nth-child(odd) {
+      background: var(--cream)
+    }
+
+    .food-row .meta {
+      color: var(--grey);
+      font-size: 11px;
+      margin-top: 2px
+    }
+
+    .food-row .add {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--mint);
+      color: #22452C;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .food-list {
+      max-height: 260px;
+      overflow: auto
+    }
+
+    .cart {
+      margin-top: 14px;
+      background: var(--mint);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 13px
+    }
+
+    .cart-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      margin: 4px 6px 0 0;
+    }
+
+    .cart-chip button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--grey)
+    }
+
+    /* ---------- log ---------- */
+    .log-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .log-row .when {
+      color: var(--grey);
+      font-size: 11px;
+      width: 100%
+    }
+
+    .log-row .del {
+      margin-left: auto;
+      border: none;
+      background: var(--blush);
+      color: #4A2A3A;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* ---------- settings ---------- */
+    .settings-grid {
+      max-width: 560px
+    }
+
+    .save-btn {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--sidebar);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .danger-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--blush);
+      color: #7A2030;
+      cursor: pointer;
+    }
+
+    /* ---------- setup card ---------- */
+    .setup-card {
+      border-left: 6px solid var(--butter)
+    }
+
+    /* ---------- mobile: bottom tab bar ---------- */
+    .tabbar {
+      display: none
+    }
+
+    @media(max-width:900px) {
+      .sidebar {
+        display: none
+      }
+
+      .tabbar {
+        display: flex;
+        position: fixed;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+        z-index: 10;
+        background: var(--sidebar);
+        border-radius: 24px;
+        padding: 10px;
+        justify-content: space-around;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      }
+
+      .tabbar .nav-item {
+        flex-direction: column;
+        gap: 4px;
+        font-size: 11px;
+        padding: 8px 12px;
+        width: auto
+      }
+
+      .layout {
+        padding-bottom: 96px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+
+    <div class="topbar">
+      <div class="brand">GlucoSafe</div>
+      <select class="lang-select" id="langSelect" aria-label="Language">
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+      </select>
+    </div>
+
+    <div class="layout">
+      <nav class="sidebar" id="sidebar">
+        <button class="nav-item active" data-page="calculator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="4" y="2" width="16" height="20" rx="3" />
+            <line x1="8" y1="7" x2="16" y2="7" />
+            <line x1="8" y1="12" x2="8" y2="12.01" />
+            <line x1="12" y1="12" x2="12" y2="12.01" />
+            <line x1="16" y1="12" x2="16" y2="12.01" />
+            <line x1="8" y1="16" x2="8" y2="16.01" />
+            <line x1="12" y1="16" x2="12" y2="16.01" />
+            <line x1="16" y1="16" x2="16" y2="16.01" />
+          </svg>
+          <span data-i18n="navCalculator">Calculator</span>
+        </button>
+        <button class="nav-item" data-page="foods">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2v7a3 3 0 0 0 6 0V2" />
+            <line x1="9" y1="9" x2="9" y2="22" />
+            <path d="M18 2c-2 2-2 6-2 8v12" />
+          </svg>
+          <span data-i18n="navFoods">Foods</span>
+        </button>
+        <button class="nav-item" data-page="log">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="8" y1="13" x2="16" y2="13" />
+            <line x1="8" y1="17" x2="16" y2="17" />
+          </svg>
+          <span data-i18n="navLog">Log</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span data-i18n="navSettings">Settings</span>
+        </button>
+        <div class="sidebar-note" data-i18n="sidebarNote">These numbers come from your doctor. This app does not give
+          medical advice.</div>
+      </nav>
+
+      <main class="main" id="main"></main>
+    </div>
+
+    <nav class="tabbar" id="tabbar">
+      <button class="nav-item active" data-page="calculator"><span data-i18n="navCalculator">Calculator</span></button>
+      <button class="nav-item" data-page="foods"><span data-i18n="navFoods">Foods</span></button>
+      <button class="nav-item" data-page="log"><span data-i18n="navLog">Log</span></button>
+      <button class="nav-item" data-page="settings"><span data-i18n="navSettings">Settings</span></button>
+    </nav>
+  </div>
+
+  <script>
+    "use strict";
+
+    /* =========================================================
+       DATA
+       ========================================================= */
+
+    const INSULIN_TYPES = [
+      { id: "noverapid", name: "NovoRapid", onsetMinutes: 15, peakMinutes: 90, durationHours: 4 },
+      { id: "humalog", name: "Humalog", onsetMinutes: 15, peakMinutes: 90, durationHours: 4 },
+      { id: "apidra", name: "Apidra", onsetMinutes: 15, peakMinutes: 90, durationHours: 4 },
+      { id: "actrapid", name: "Actrapid", onsetMinutes: 30, peakMinutes: 150, durationHours: 6 },
+    ];
+
+    const TOOLS = [
+      { id: "pen1", name: "Pen 1 unit", step: 1 },
+      { id: "pen05", name: "Pen 0.5 unit", step: 0.5 },
+      { id: "syringe", name: "Syringe", step: 0.5 },
+      { id: "pump", name: "Pump", step: 0.05 },
+    ];
+
+    const COUNTRIES = [
+      {
+        id: "my", name: "Malaysia", foods: [
+          { name: "Nasi Lemak", serving: "1 plate", carbs: 65, gi: 68 },
+          { name: "Roti Canai", serving: "1 piece", carbs: 42, gi: 62 },
+          { name: "Char Kway Teow", serving: "1 plate", carbs: 55, gi: 66 },
+          { name: "Nasi Goreng", serving: "1 plate", carbs: 60, gi: 69 },
+          { name: "Curry Laksa", serving: "1 bowl", carbs: 45, gi: 55 },
+          { name: "Chicken Rice", serving: "1 plate", carbs: 50, gi: 64 },
+          { name: "Mee Goreng", serving: "1 plate", carbs: 58, gi: 67 },
+          { name: "Pisang Goreng", serving: "2 pieces", carbs: 35, gi: 62 },
+          { name: "Kuih Lapis", serving: "3 pieces", carbs: 28, gi: 70 },
+          { name: "Teh Tarik", serving: "1 glass", carbs: 25, gi: 60 },
+          { name: "Apam Balik", serving: "1 piece", carbs: 40, gi: 65 },
+          { name: "Curry Puff", serving: "1 piece", carbs: 26, gi: 63 },
+        ]
+      },
+      {
+        id: "sg", name: "Singapore", foods: [
+          { name: "Hainanese Chicken Rice", serving: "1 plate", carbs: 50, gi: 64 },
+          { name: "Laksa", serving: "1 bowl", carbs: 45, gi: 55 },
+          { name: "Char Siew Rice", serving: "1 plate", carbs: 55, gi: 62 },
+          { name: "Hokkien Mee", serving: "1 plate", carbs: 50, gi: 66 },
+          { name: "Nasi Padang", serving: "1 plate rice", carbs: 55, gi: 68 },
+          { name: "Kaya Toast", serving: "2 slices", carbs: 32, gi: 70 },
+          { name: "Mantou (fried)", serving: "3 pieces", carbs: 35, gi: 68 },
+          { name: "Popiah", serving: "1 roll", carbs: 30, gi: 60 },
+          { name: "Roti Prata", serving: "1 piece", carbs: 40, gi: 62 },
+          { name: "Fish Ball Noodle Soup", serving: "1 bowl", carbs: 45, gi: 57 },
+          { name: "Ice Kacang", serving: "1 bowl", carbs: 40, gi: 65 },
+          { name: "Satay with rice cakes", serving: "5 skewers", carbs: 18, gi: 55 },
+        ]
+      },
+      {
+        id: "cn", name: "China", foods: [
+          { name: "Steamed Rice", serving: "1 bowl", carbs: 45, gi: 73 },
+          { name: "Fried Rice", serving: "1 plate", carbs: 55, gi: 70 },
+          { name: "Noodle Soup", serving: "1 bowl", carbs: 40, gi: 57 },
+          { name: "Dumplings", serving: "6 pieces", carbs: 25, gi: 55 },
+          { name: "Baozi", serving: "1 piece", carbs: 30, gi: 65 },
+          { name: "Congee", serving: "1 bowl", carbs: 30, gi: 78 },
+          { name: "Scallion Pancake", serving: "1 piece", carbs: 35, gi: 70 },
+          { name: "Hot Pot Noodles", serving: "1 serving", carbs: 50, gi: 60 },
+          { name: "Xiaolongbao", serving: "6 pieces", carbs: 28, gi: 58 },
+          { name: "Wonton Noodles", serving: "1 bowl", carbs: 40, gi: 58 },
+          { name: "Jianbing", serving: "1 piece", carbs: 38, gi: 68 },
+          { name: "Mapo Tofu with Rice", serving: "1 bowl rice", carbs: 45, gi: 73 },
+        ]
+      },
+    ];
+
+    /* i18n: English + Chinese for every UI string */
+    const I18N = {
+      en: {
+        navCalculator: "Calculator", navFoods: "Foods", navLog: "Log", navSettings: "Settings",
+        sidebarNote: "These numbers come from your doctor. This app does not give medical advice.",
+        calcTitle: "Dose Estimator",
+        lblGlucose: "Current glucose (mmol/L)", lblEating: "Are you eating now?",
+        yes: "Yes", no: "No", lblCarbs: "Meal carbs (g)",
+        lblInsulin: "Insulin type", lblTool: "Injection tool",
+        lblTarget: "Target glucose (mmol/L)",
+        durationShows: "Onset 15 min · Peak 90 min · Duration", hours: "hours",
+        stepShows: "Rounding step", units: "units",
+        resultTitle: "Estimated dose", unitsShort: "u",
+        pillStep: "rounds to",
+        mathMeal: "Meal dose", mathCorrection: "Correction dose", mathIob: "Active insulin in body",
+        mathFinal: "Final estimate",
+        disclaimer: "Estimate only. Confirm with your doctor.",
+        photoBtn: "Take a photo", photoNote: "Photo is for your reference. Pick the food below.",
+        foodSearch: "Search foods…", addFood: "Add",
+        cartTitle: "Added foods", cartTotal: "Total carbs",
+        setupTitle: "Set up your numbers first",
+        setupBody: "Enter your carb ratio and correction factor in Settings. Your doctor gave you these numbers — this app never guesses them.",
+        goSettings: "Open Settings",
+        warnLow: "Your glucose is below 4.0 mmol/L. Treat low blood sugar first. No dose is shown.",
+        warnNoCorrection: "Your glucose is below your target and you are not eating. No correction is needed.",
+        warnStack: "Insulin stacking risk: you still have active insulin in your body. It clears in about",
+        warnStackAfter: "hours.",
+        warnMax: "This dose is above your maximum single dose. Do not change the number — check with your doctor.",
+        warnNegative: "Your correction is negative and meal dose is smaller than active insulin, so the estimate is 0.",
+        logTitle: "Dose Log", logEmpty: "No entries yet. Calculations are saved here automatically.",
+        del: "Delete", logWhen: "Entry",
+        settingsTitle: "Settings",
+        hCarbRatio: "Grams of carbs covered by 1 unit of insulin.",
+        hCorrection: "How much 1 unit lowers your glucose, in mmol/L.",
+        hTarget: "The glucose value your correction aims for.",
+        hDuration: "How long your insulin keeps acting, in hours. Editable.",
+        hMaxDose: "Safety cap. The app warns if a dose goes above it.",
+        hCountry: "Food database used by the picker.",
+        hInsulin: "Used to compute active insulin and show action times.",
+        hTool: "Determines the rounding step for the final dose.",
+        save: "Save", clearAll: "Clear all data", clearConfirm: "Delete all settings and log entries? This cannot be undone.",
+        savedToast: "Saved. Settings stored on this device.",
+        noSettingsNote: "These numbers come from your doctor. This app does not give medical advice.",
+        doctorNumbers: "These numbers come from your doctor. This app does not give medical advice.",
+      },
+      zh: {
+        navCalculator: "计算器", navFoods: "食物", navLog: "记录", navSettings: "设置",
+        sidebarNote: "这些数值来自您的医生。本应用不提供医疗建议。",
+        calcTitle: "剂量估算",
+        lblGlucose: "当前血糖 (mmol/L)", lblEating: "现在进食吗？",
+        yes: "是", no: "否", lblCarbs: "餐食碳水 (克)",
+        lblInsulin: "胰岛素类型", lblTool: "注射工具",
+        lblTarget: "目标血糖 (mmol/L)",
+        durationShows: "起效 15 分钟 · 峰值 90 分钟 · 作用时长", hours: "小时",
+        stepShows: "取整步长", units: "单位",
+        resultTitle: "估算剂量", unitsShort: "单位",
+        pillStep: "取整为",
+        mathMeal: "餐食剂量", mathCorrection: "校正剂量", mathIob: "体内活性胰岛素",
+        mathFinal: "最终估算",
+        disclaimer: "仅为估算。请与您的医生确认。",
+        photoBtn: "拍照", photoNote: "照片仅供您参考。请在下方选择食物。",
+        foodSearch: "搜索食物…", addFood: "添加",
+        cartTitle: "已添加食物", cartTotal: "碳水总量",
+        setupTitle: "请先设置您的数值",
+        setupBody: "请在设置中填写碳水比率和校正系数。这些数值由您的医生提供——本应用不会猜测。",
+        goSettings: "打开设置",
+        warnLow: "您的血糖低于 4.0 mmol/L。请先处理低血糖，暂不显示剂量。",
+        warnNoCorrection: "您的血糖低于目标且未进食，无需校正。",
+        warnStack: "胰岛素叠加风险：体内仍有活性胰岛素，约",
+        warnStackAfter: "小时后清除。",
+        warnMax: "该剂量超过您的单次最大剂量。请勿更改数值——请咨询医生。",
+        warnNegative: "校正为负且餐食剂量小于活性胰岛素，估算为 0。",
+        logTitle: "剂量记录", logEmpty: "暂无记录。计算结果会自动保存在这里。",
+        del: "删除", logWhen: "条目",
+        settingsTitle: "设置",
+        hCarbRatio: "1 单位胰岛素可覆盖的碳水克数。",
+        hCorrection: "1 单位胰岛素可降低的血糖值 (mmol/L)。",
+        hTarget: "校正所针对的目标血糖值。",
+        hDuration: "胰岛素持续作用的时间（小时）。可编辑。",
+        hMaxDose: "安全上限。超过时应用会发出警告。",
+        hCountry: "食物选择器使用的食物数据库。",
+        hInsulin: "用于计算活性胰岛素并显示作用时间。",
+        hTool: "决定最终剂量的取整步长。",
+        save: "保存", clearAll: "清除所有数据", clearConfirm: "删除所有设置和记录？此操作无法撤销。",
+        savedToast: "已保存。设置已存储在本设备上。",
+        noSettingsNote: "这些数值来自您的医生。本应用不提供医疗建议。",
+        doctorNumbers: "这些数值来自您的医生。本应用不提供医疗建议。",
+      }
+    };
+
+    /* =========================================================
+       STATE / STORAGE
+       ========================================================= */
+
+    const STORE_KEY = "glucosafe_settings_v1";
+    const LOG_KEY = "glucosafe_log_v1";
+
+    function loadSettings() {
+      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
+      catch (e) { return {}; }
+    }
+    function saveSettings() { localStorage.setItem(STORE_KEY, JSON.stringify(S.settings)); }
+
+    let S = { settings: loadSettings(), page: "calculator", cart: [], photo: null };
+    // defaults: only these are non-empty at first
+    if (!S.settings.language) S.settings.language = "en";
+    if (!S.settings.country) S.settings.country = "my";
+    if (!S.settings.insulinTypeId) S.settings.insulinTypeId = "noverapid";
+    if (!S.settings.toolId) S.settings.toolId = "pen1";
+
+    function loadLog() {
+      try { return JSON.parse(localStorage.getItem(LOG_KEY)) || []; }
+      catch (e) { return []; }
+    }
+    function saveLog(entries) { localStorage.setItem(LOG_KEY, JSON.stringify(entries)); }
+    let LOG = loadLog();
+
+    function t(key) {
+      const lang = S.settings.language || "en";
+      return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    }
+    function insById(id) { return INSULIN_TYPES.find(i => i.id === id) || INSULIN_TYPES[0]; }
+    function toolById(id) { return TOOLS.find(i => i.id === id) || TOOLS[0]; }
+    function countryById(id) { return COUNTRIES.find(c => c.id === id) || COUNTRIES[0]; }
+    function settingsReady() {
+      const s = S.settings;
+      return num(s.carbRatio) > 0 && num(s.correctionFactor) > 0;
+    }
+    function num(v) { const n = parseFloat(v); return isNaN(n) ? 0 : n; }
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+    /* =========================================================
+       CALCULATION (exact formulas)
+       ========================================================= */
+
+    function computeDose(glucose, carbs, target, carbRatio, corrFactor, iob, step) {
+      const mealDose = carbs / carbRatio;
+      const correctionDose = (glucose - target) / corrFactor;
+      const rawDose = mealDose + correctionDose - iob;
+      const clamped = Math.max(0, rawDose);
+      // nearest tool step; exactly halfway rounds down
+      const steps = clamped / step;
+      const finalDose = (Math.floor(steps + 1e-9) + ((steps % 1) > 0.5 + 1e-9 ? 1 : 0)) * step;
+      return { mealDose, correctionDose, rawDose, finalDose };
+    }
+
+    // IOB: sum of dose*(1 - hoursSince/duration) over entries inside duration window
+    function computeIob() {
+      const dur = num(S.settings.insulinDurationHours) || insById(S.settings.insulinTypeId).durationHours;
+      const now = Date.now();
+      let iob = 0;
+      for (const e of LOG) {
+        const hoursSince = (now - e.timestamp) / 3600000;
+        if (hoursSince >= 0 && hoursSince < dur) {
+          iob += e.finalDose * (1 - hoursSince / dur);
+        }
+      }
+      return { iob, dur };
+    }
+
+    // minutes remaining until active insulin clears (for stacking warning)
+    function hoursLeftUntilClear(dur) {
+      const now = Date.now();
+      let maxRemain = 0;
+      for (const e of LOG) {
+        const hoursSince = (now - e.timestamp) / 3600000;
+        const remain = dur - hoursSince;
+        if (remain > 0 && e.finalDose > 0) maxRemain = Math.max(maxRemain, remain);
+      }
+      return maxRemain;
+    }
+
+    /* =========================================================
+       RENDER HELPERS
+       ========================================================= */
+
+    const main = document.getElementById("main");
+
+    function applyI18nStatic() {
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.documentElement.lang = S.settings.language === "zh" ? "zh" : "en";
+    }
+
+    function nav(page) {
+      S.page = page;
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.page === page));
+      render();
+      window.scrollTo(0, 0);
+    }
+    document.querySelectorAll(".nav-item").forEach(b =>
+      b.addEventListener("click", () => nav(b.dataset.page)));
+
+    const icon = (d) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;vertical-align:-3px"><path d="${d}"/></svg>`;
+
+    /* =========================================================
+       PAGES
+       ========================================================= */
+
+    function render() {
+      applyI18nStatic();
+      document.getElementById("langSelect").value = S.settings.language;
+      if (S.page === "calculator") renderCalculator();
+      else if (S.page === "foods") renderFoodsPage();
+      else if (S.page === "log") renderLog();
+      else renderSettings();
+    }
+
+    /* ---------- Calculator ---------- */
+
+    function renderCalculator() {
+      main.innerHTML = `
+    <h1 class="page-title">${t("calcTitle")}</h1>
+    ${!settingsReady() ? `
+      <div class="card pastel-yellow setup-card" style="margin-bottom:24px">
+        <div class="section-label" style="color:#5C5220">${t("setupTitle")}</div>
+        <p style="font-size:14px;line-height:1.6">${t("setupBody")}</p>
+        <button class="save-btn" style="margin-top:14px" onclick="nav('settings')">${t("goSettings")}</button>
+      </div>` : ""}
+    <div class="calc-grid">
+      <div class="card food-card" id="foodCard" style="${S.eating ? "" : "display:none"}">
+        ${foodPickerHTML()}
+      </div>
+
+      <div class="card">
+        <div class="section-label">${t("calcTitle")}</div>
+
+        <div class="field">
+          <label>${t("lblGlucose")}</label>
+          <input type="number" id="glucose" class="big-input" step="0.1" min="0" inputmode="decimal"
+                 value="${S.glucose ?? ""}" placeholder="--">
+        </div>
+
+        <div class="field">
+          <label>${t("lblEating")}</label>
+          <div class="toggle">
+            <button class="yes ${S.eating ? "active" : ""}" onclick="setEating(true)">${t("yes")}</button>
+            <button class="no ${!S.eating ? "active" : ""}" onclick="setEating(false)">${t("no")}</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>${t("lblCarbs")}</label>
+          <input type="number" id="carbs" step="1" min="0" inputmode="numeric"
+                 value="${S.carbs ?? 0}">
+          <div class="hint">${t("foodSearch").replace("…", "")}: ${cartTotalCarbs()} g</div>
+        </div>
+
+        <div class="field">
+          <label>${t("lblInsulin")}</label>
+          <select id="insulinSel" onchange="onInsulinChange()">
+            ${INSULIN_TYPES.map(i => `<option value="${i.id}" ${i.id === S.settings.insulinTypeId ? "selected" : ""}>${i.name}</option>`).join("")}
+          </select>
+          <div class="hint" id="insulinHint"></div>
+        </div>
+
+        <div class="field">
+          <label>${t("lblTool")}</label>
+          <select id="toolSel" onchange="onToolChange()">
+            ${TOOLS.map(i => `<option value="${i.id}" ${i.id === S.settings.toolId ? "selected" : ""}>${i.name}</option>`).join("")}
+          </select>
+          <div class="hint" id="toolHint"></div>
+        </div>
+
+        <div class="field">
+          <label>${t("lblTarget")}</label>
+          <input type="number" id="target" step="0.1" inputmode="decimal"
+                 value="${S.settings.targetGlucose ?? ""}" placeholder="--">
+        </div>
+      </div>
+
+      <div class="card" id="resultCard"></div>
+    </div>`;
+      updateHints();
+      updateResult();
+    }
+
+    function cartTotalCarbs() {
+      return S.cart.reduce((sum, f) => sum + f.carbs, 0);
+    }
+
+    function foodPickerHTML() {
+      const country = countryById(S.settings.country);
+      return `
+    <div class="drop" id="dropArea">
+      ${S.photo ? `<img src="${S.photo}" alt="meal photo">` : ""}
+      <br><button onclick="document.getElementById('photoInput').click()">${t("photoBtn")}</button>
+      <input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none" onchange="onPhoto(this)">
+      <div class="drop-note">${t("photoNote")}</div>
+    </div>
+    <div class="food-search field" style="margin-bottom:8px">
+      <input type="text" id="foodSearchInput" placeholder="${t("foodSearch")}"
+             oninput="renderFoodList()" value="${esc(S.foodQuery || "")}">
+    </div>
+    <div class="food-list" id="foodList"></div>
+    <div class="cart">
+      <strong>${t("cartTitle")}</strong>
+      <div id="cartChips"></div>
+      <div style="margin-top:8px">${t("cartTotal")}: <strong id="cartTotal">${cartTotalCarbs()} g</strong></div>
+    </div>`;
+    }
+
+    function renderFoodList() {
+      const listEl = document.getElementById("foodList");
+      if (!listEl) return;
+      const q = (document.getElementById("foodSearchInput").value || "").toLowerCase();
+      const foods = countryById(S.settings.country).foods
+        .filter(f => f.name.toLowerCase().includes(q));
+      listEl.innerHTML = foods.map((f, i) => `
+    <div class="food-row">
+      <div>
+        <div><strong>${esc(f.name)}</strong></div>
+        <div class="meta">${esc(f.serving)} · ${f.carbs} g · GI ${f.gi}</div>
+      </div>
+      <button class="add" title="${t("addFood")}" onclick='addFood(${JSON.stringify(f)})'>+</button>
+    </div>`).join("");
+      renderCartChips();
+    }
+
+    function renderCartChips() {
+      const el = document.getElementById("cartChips");
+      if (!el) return;
+      el.innerHTML = S.cart.map((f, i) => `
+    <span class="cart-chip">${esc(f.name)} ${f.carbs}g
+      <button onclick="removeFood(${i})">×</button>
+    </span>`).join("") || `<span style="color:#8A8578">—</span>`;
+      const total = document.getElementById("cartTotal");
+      if (total) total.textContent = cartTotalCarbs() + " g";
+      const carbsInput = document.getElementById("carbs");
+      if (carbsInput && S.cart.length) { carbsInput.value = cartTotalCarbs(); S.carbs = cartTotalCarbs(); }
+    }
+
+    function addFood(f) { S.cart.push({ ...f }); renderFoodList(); }
+    function removeFood(i) { S.cart.splice(i, 1); renderFoodList(); }
+
+    function onPhoto(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        S.photo = e.target.result;
+        const drop = document.getElementById("dropArea");
+        if (drop) drop.querySelector("img")?.remove(), drop.insertAdjacentHTML("afterbegin", `<img src="${S.photo}" alt="meal photo">`);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setEating(v) {
+      S.eating = v;
+      if (!v) { S.cart = []; S.carbs = 0; }
+      renderCalculator();
+    }
+
+    function onInsulinChange() {
+      S.settings.insulinTypeId = document.getElementById("insulinSel").value;
+      saveSettings();
+      updateHints(); updateResult();
+    }
+    function onToolChange() {
+      S.settings.toolId = document.getElementById("toolSel").value;
+      saveSettings();
+      updateHints(); updateResult();
+    }
+
+    function updateHints() {
+      const ins = insById(S.settings.insulinTypeId);
+      const tool = toolById(S.settings.toolId);
+      const ih = document.getElementById("insulinHint");
+      if (ih) ih.textContent = `${t("durationShows")} ${ins.durationHours} ${t("hours")}`;
+      const th = document.getElementById("toolHint");
+      if (th) th.textContent = `${t("stepShows")}: ${tool.step} ${t("units")}`;
+    }
+
+    function fmt1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+
+    function updateResult() {
+      const card = document.getElementById("resultCard");
+      if (!card) return;
+      const glucose = num(document.getElementById("glucose")?.value);
+      const carbs = num(document.getElementById("carbs")?.value);
+      S.carbs = carbs;
+      const target = num(document.getElementById("target")?.value);
+      const s = S.settings;
+      const tool = toolById(s.toolId);
+      const ins = insById(s.insulinTypeId);
+
+      // not set up yet
+      if (!settingsReady()) {
+        card.innerHTML = `
+      <div class="section-label">${t("resultTitle")}</div>
+      <div class="warning warning-yellow setup-card">${t("setupTitle")} — ${t("setupBody")}</div>
+      <div class="disclaimer">${t("disclaimer")}</div>`;
+        return;
+      }
+
+      // no glucose entered yet
+      if (!glucose) {
+        card.innerHTML = `
+      <div class="section-label">${t("resultTitle")}</div>
+      <div style="color:#8A8578;font-size:14px;padding:20px 0">—</div>
+      <div class="disclaimer">${t("disclaimer")}</div>`;
+        return;
+      }
+
+      const { iob, dur } = computeIob();
+
+      // SAFETY: severe low — never show a number
+      if (glucose < 4.0) {
+        card.innerHTML = `
+      <div class="section-label">${t("resultTitle")}</div>
+      <div class="warning warning-red"><strong>${t("warnLow")}</strong></div>
+      <div class="disclaimer">${t("disclaimer")}</div>`;
+        return;
+      }
+
+      const { mealDose, correctionDose, rawDose, finalDose } =
+        computeDose(glucose, carbs, target, num(s.carbRatio), num(s.correctionFactor), iob, tool.step);
+
+      const warnings = [];
+
+      // below target, not eating: no correction needed
+      if (glucose < target && carbs === 0) {
+        warnings.push(`<div class="warning warning-blue">${t("warnNoCorrection")}</div>`);
+      }
+      // insulin stacking
+      if (iob > 0.2) {
+        const left = hoursLeftUntilClear(dur);
+        warnings.push(`<div class="warning warning-yellow">${t("warnStack")} <strong>${left.toFixed(1)}</strong> ${t("warnStackAfter")} (IOB ${iob.toFixed(2)} u)</div>`);
+      }
+      // over max single dose (warning only, number unchanged)
+      const maxDose = num(s.maxSingleDose);
+      if (maxDose > 0 && finalDose > maxDose) {
+        warnings.push(`<div class="warning warning-red">${t("warnMax")} (max ${maxDose} u)</div>`);
+      }
+      // negative raw dose
+      if (rawDose < 0) {
+        warnings.push(`<div class="warning warning-mint">${t("warnNegative")}</div>`);
+      }
+
+      const stepStr = tool.step < 1 ? String(tool.step) : String(tool.step);
+      card.innerHTML = `
+    <div class="section-label">${t("resultTitle")}</div>
+    <div class="dose-number">${finalDose}<span class="dose-unit"> ${t("unitsShort")}</span></div>
+    <div style="margin:10px 0 18px"><span class="pill">${t("pillStep")} ${stepStr} u · ${ins.name}</span></div>
+
+    <div class="math-row"><span>${t("mathMeal")}</span><span class="val">${fmt1(mealDose)} u</span></div>
+    <div class="math-row"><span>${t("mathCorrection")}</span><span class="val">${fmt1(correctionDose)} u</span></div>
+    <div class="math-row"><span>${t("mathIob")}</span><span class="val">−${fmt1(iob)} u</span></div>
+    <div class="math-row"><span>${t("mathFinal")}</span><span class="val">${finalDose} u</span></div>
+
+    ${warnings.join("")}
+    <div class="disclaimer">${t("disclaimer")}</div>
+
+    <button class="save-btn" id="logBtn" style="margin-top:16px;width:100%">${t("logWhen")} → ${t("navLog")}</button>`;
+
+      document.getElementById("logBtn").onclick = () => {
+        LOG.unshift({
+          timestamp: Date.now(), glucose, carbs,
+          mealDose, correctionDose, iob, finalDose,
+          insulinTypeId: s.insulinTypeId
+        });
+        saveLog(LOG);
+        nav("log");
+      };
+    }
+
+    // live recompute while typing in calculator fields
+    main.addEventListener("input", e => {
+      if (["glucose", "carbs", "target"].includes(e.target.id)) updateResult();
+      if (e.target.id === "foodSearchInput") renderFoodList();
+    });
+
+    /* ---------- Foods page ---------- */
+
+    function renderFoodsPage() {
+      const country = countryById(S.settings.country);
+      main.innerHTML = `
+    <h1 class="page-title">${t("navFoods")}</h1>
+    <div class="card pastel-blue" style="margin-bottom:24px">
+      <div class="section-label" style="color:#2A3E5C">${esc(country.name)}</div>
+      <p style="font-size:13px;line-height:1.6">${t("photoNote")}</p>
+    </div>
+    <div class="card">${foodPickerHTML()}</div>`;
+      renderFoodList();
+    }
+
+    /* ---------- Log page ---------- */
+
+    function renderLog() {
+      const rows = [...LOG].sort((a, b) => b.timestamp - a.timestamp);
+      main.innerHTML = `
+    <h1 class="page-title">${t("logTitle")}</h1>
+    <div class="card">
+      ${rows.length === 0 ? `<div class="hint">${t("logEmpty")}</div>` : rows.map(e => {
+        const ins = insById(e.insulinTypeId);
+        const d = new Date(e.timestamp);
+        return `
+        <div class="log-row">
+          <span class="when">${d.toLocaleString()}</span>
+          <span class="pill" style="background:var(--mint)">${e.finalDose} u · ${esc(ins.name)}</span>
+          <span>G ${e.glucose} mmol/L · ${e.carbs} g</span>
+          <span style="color:#8A8578;font-size:11px">meal ${fmt1(e.mealDose)} / corr ${fmt1(e.correctionDose)} / iob ${fmt1(e.iob)}</span>
+          <button class="del" onclick="deleteLogEntry(${e.timestamp})">${t("del")}</button>
+        </div>`;
+      }).join("")}
+    </div>`;
+    }
+
+    function deleteLogEntry(ts) {
+      LOG = LOG.filter(e => e.timestamp !== ts);
+      saveLog(LOG);
+      renderLog();
+    }
+
+    /* ---------- Settings page ---------- */
+
+    function fieldHTML(id, label, help, value, type = "number", step = "any") {
+      return `
+    <div class="field">
+      <label>${label}</label>
+      <input type="${type}" id="${id}" step="${step}" value="${value ?? ""}">
+      <div class="hint">${help}</div>
+    </div>`;
+    }
+
+    function renderSettings() {
+      const s = S.settings;
+      main.innerHTML = `
+    <h1 class="page-title">${t("settingsTitle")}</h1>
+    <div class="settings-grid">
+      <div class="card" style="margin-bottom:24px">
+        ${fieldHTML("setCarbRatio", t("lblCarbs").replace("Meal carbs (g)", "Carb ratio (g per unit)"), t("hCarbRatio"), s.carbRatio)}
+        ${fieldHTML("setCorrectionFactor", "Correction factor (mmol/L per unit)", t("hCorrection"), s.correctionFactor)}
+        ${fieldHTML("setTarget", t("lblTarget"), t("hTarget"), s.targetGlucose)}
+        ${fieldHTML("setDuration", `Insulin duration (${t("hours")})`, t("hDuration"), s.insulinDurationHours || insById(s.insulinTypeId).durationHours)}
+        ${fieldHTML("setMaxDose", `Max single dose (${t("unitsShort")})`, t("hMaxDose"), s.maxSingleDose)}
+
+        <div class="field">
+          <label>${t("navFoods")} — ${t("hCountry").split(".")[0]}</label>
+          <select id="setCountry">
+            ${COUNTRIES.map(c => `<option value="${c.id}" ${c.id === s.country ? "selected" : ""}>${c.name}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>${t("lblInsulin")}</label>
+          <select id="setInsulin">
+            ${INSULIN_TYPES.map(i => `<option value="${i.id}" ${i.id === s.insulinTypeId ? "selected" : ""}>${i.name} (${i.durationHours} ${t("hours")})</option>`).join("")}
+          </select>
+          <div class="hint">${t("hInsulin")}</div>
+        </div>
+        <div class="field">
+          <label>${t("lblTool")}</label>
+          <select id="setTool">
+            ${TOOLS.map(i => `<option value="${i.id}" ${i.id === s.toolId ? "selected" : ""}>${i.name} (${t("stepShows")} ${i.step})</option>`).join("")}
+          </select>
+          <div class="hint">${t("hTool")}</div>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:8px;flex-wrap:wrap">
+          <button class="save-btn" id="saveSettings">${t("save")}</button>
+          <button class="danger-btn" id="clearAll">${t("clearAll")}</button>
+        </div>
+        <div class="hint" style="margin-top:16px">${t("doctorNumbers")}</div>
+      </div>
+    </div>`;
+
+      document.getElementById("saveSettings").onclick = () => {
+        const g = id => document.getElementById(id).value;
+        S.settings.carbRatio = g("setCarbRatio");
+        S.settings.correctionFactor = g("setCorrectionFactor");
+        S.settings.targetGlucose = g("setTarget");
+        S.settings.insulinDurationHours = g("setDuration");
+        S.settings.maxSingleDose = g("setMaxDose");
+        S.settings.country = g("setCountry");
+        S.settings.insulinTypeId = g("setInsulin");
+        S.settings.toolId = g("setTool");
+        saveSettings();
+        alert(t("savedToast"));
+        nav("calculator");
+      };
+
+      document.getElementById("clearAll").onclick = () => {
+        if (!confirm(t("clearConfirm"))) return;
+        localStorage.removeItem(STORE_KEY);
+        localStorage.removeItem(LOG_KEY);
+        LOG = [];
+        S.settings = {}; S.cart = []; S.photo = null;
+        // restore non-empty defaults
+        S.settings.language = "en"; S.settings.country = "my";
+        S.settings.insulinTypeId = "noverapid"; S.settings.toolId = "pen1";
+        render();
+      };
+    }
+
+    /* ---------- language selector ---------- */
+    document.getElementById("langSelect").addEventListener("change", e => {
+      S.settings.language = e.target.value;
+      saveSettings();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+
+</html>
