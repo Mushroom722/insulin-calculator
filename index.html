@@ -708,7 +708,8 @@
         yes: "Yes", no: "No", lblCarbs: "Meal carbs (g)",
         lblInsulin: "Insulin type", lblTool: "Injection tool",
         lblTarget: "Target glucose (mmol/L)",
-        durationShows: "Onset 15 min · Peak 90 min · Duration", hours: "hours",
+        durationShows: "Duration", hours: "hours", min: "min",
+        onsetWord: "Onset", peakWord: "Peak",
         stepShows: "Rounding step", units: "units",
         resultTitle: "Estimated dose", unitsShort: "u",
         pillStep: "rounds to",
@@ -721,16 +722,29 @@
         setupTitle: "Set up your numbers first",
         setupBody: "Enter your carb ratio and correction factor in Settings. Your doctor gave you these numbers — this app never guesses them.",
         goSettings: "Open Settings",
-        warnLow: "Your glucose is below 4.0 mmol/L. Treat low blood sugar first. No dose is shown.",
+        warnLow: "Your glucose is 4.4 mmol/L or below. Treat low blood sugar first. No dose is shown.",
+        lowTreatment: "Take 15 g of fast carbs and test again in 15 minutes.",
         warnNoCorrection: "Your glucose is below your target and you are not eating. No correction is needed.",
         warnStack: "Insulin stacking risk: you still have active insulin in your body. It clears in about",
         warnStackAfter: "hours.",
         warnMax: "This dose is above your maximum single dose. Do not change the number — check with your doctor.",
-        warnNegative: "Your correction is negative and meal dose is smaller than active insulin, so the estimate is 0.",
+        warnNegative: "Your correction is negative, so the dose is 0.",
+        warnNegativeIob: "Your correction is negative and meal dose is smaller than active insulin, so the estimate is 0.",
+        targetMissing: "Set your target glucose in Settings",
+        warnTargetRange: "Target glucose must be between 4.0 and 10.0 mmol/L. Check your Settings.",
+        carbsFromList: "From the food list",
+        carbsApprox: "Carb values are approximate. Check your usual portions.",
+        iobFromSaved: "Active insulin is only counted from saved doses.",
+        saveDose: "Save this dose",
+        savedInline: "Dose saved to your log.",
         logTitle: "Dose Log", logEmpty: "No entries yet. Calculations are saved here automatically.",
         del: "Delete", logWhen: "Entry",
         settingsTitle: "Settings",
         hCarbRatio: "Grams of carbs covered by 1 unit of insulin.",
+        lblCarbRatio: "Carb ratio (g per unit)",
+        lblCorrection: "Correction factor (mmol/L per unit)",
+        lblDuration: "Insulin duration (hours)",
+        lblMaxDose: "Max single dose (u)",
         hCorrection: "How much 1 unit lowers your glucose, in mmol/L.",
         hTarget: "The glucose value your correction aims for.",
         hDuration: "How long your insulin keeps acting, in hours. Editable.",
@@ -751,7 +765,8 @@
         yes: "是", no: "否", lblCarbs: "餐食碳水 (克)",
         lblInsulin: "胰岛素类型", lblTool: "注射工具",
         lblTarget: "目标血糖 (mmol/L)",
-        durationShows: "起效 15 分钟 · 峰值 90 分钟 · 作用时长", hours: "小时",
+        durationShows: "作用时长", hours: "小时", min: "分钟",
+        onsetWord: "起效", peakWord: "峰值",
         stepShows: "取整步长", units: "单位",
         resultTitle: "估算剂量", unitsShort: "单位",
         pillStep: "取整为",
@@ -764,16 +779,29 @@
         setupTitle: "请先设置您的数值",
         setupBody: "请在设置中填写碳水比率和校正系数。这些数值由您的医生提供——本应用不会猜测。",
         goSettings: "打开设置",
-        warnLow: "您的血糖低于 4.0 mmol/L。请先处理低血糖，暂不显示剂量。",
+        warnLow: "您的血糖为 4.4 mmol/L 或更低。请先处理低血糖，暂不显示剂量。",
+        lowTreatment: "摄入 15 克快速碳水，并在 15 分钟后复测血糖。",
         warnNoCorrection: "您的血糖低于目标且未进食，无需校正。",
         warnStack: "胰岛素叠加风险：体内仍有活性胰岛素，约",
         warnStackAfter: "小时后清除。",
         warnMax: "该剂量超过您的单次最大剂量。请勿更改数值——请咨询医生。",
-        warnNegative: "校正为负且餐食剂量小于活性胰岛素，估算为 0。",
+        warnNegative: "校正为负，因此剂量为 0。",
+        warnNegativeIob: "校正为负且餐食剂量小于活性胰岛素，估算为 0。",
+        targetMissing: "请在设置中填写目标血糖",
+        warnTargetRange: "目标血糖必须在 4.0 到 10.0 mmol/L 之间。请检查设置。",
+        carbsFromList: "来自食物清单",
+        carbsApprox: "碳水数值为近似值。请核对您平时的份量。",
+        iobFromSaved: "活性胰岛素仅根据已保存的剂量计算。",
+        saveDose: "保存此剂量",
+        savedInline: "剂量已保存到记录。",
         logTitle: "剂量记录", logEmpty: "暂无记录。计算结果会自动保存在这里。",
         del: "删除", logWhen: "条目",
         settingsTitle: "设置",
         hCarbRatio: "1 单位胰岛素可覆盖的碳水克数。",
+        lblCarbRatio: "碳水比率 (克/单位)",
+        lblCorrection: "校正系数 (mmol/L/单位)",
+        lblDuration: "胰岛素作用时长 (小时)",
+        lblMaxDose: "单次最大剂量 (单位)",
         hCorrection: "1 单位胰岛素可降低的血糖值 (mmol/L)。",
         hTarget: "校正所针对的目标血糖值。",
         hDuration: "胰岛素持续作用的时间（小时）。可编辑。",
@@ -824,7 +852,7 @@
     function countryById(id) { return COUNTRIES.find(c => c.id === id) || COUNTRIES[0]; }
     function settingsReady() {
       const s = S.settings;
-      return num(s.carbRatio) > 0 && num(s.correctionFactor) > 0;
+      return num(s.carbRatio) > 0 && num(s.correctionFactor) > 0 && num(s.targetGlucose) > 0;
     }
     function num(v) { const n = parseFloat(v); return isNaN(n) ? 0 : n; }
     function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -841,7 +869,7 @@
       // nearest tool step; exactly halfway rounds down
       const steps = clamped / step;
       const finalDose = (Math.floor(steps + 1e-9) + ((steps % 1) > 0.5 + 1e-9 ? 1 : 0)) * step;
-      return { mealDose, correctionDose, rawDose, finalDose };
+      return { mealDose, correctionDose, rawDose, finalDose: Math.round(finalDose * 100) / 100 };
     }
 
     // IOB: sum of dose*(1 - hoursSince/duration) over entries inside duration window
@@ -941,8 +969,8 @@
         <div class="field">
           <label>${t("lblCarbs")}</label>
           <input type="number" id="carbs" step="1" min="0" inputmode="numeric"
-                 value="${S.carbs ?? 0}">
-          <div class="hint">${t("foodSearch").replace("…", "")}: ${cartTotalCarbs()} g</div>
+                 value="${S.carbs ?? 0}" ${S.eating ? "" : "disabled"}>
+          <div class="hint"><span id="carbsFromList">${t("carbsFromList")}: ${cartTotalCarbs()} g</span></div>
         </div>
 
         <div class="field">
@@ -972,6 +1000,7 @@
     </div>`;
       updateHints();
       updateResult();
+      renderFoodList();
     }
 
     function cartTotalCarbs() {
@@ -992,6 +1021,7 @@
              oninput="renderFoodList()" value="${esc(S.foodQuery || "")}">
     </div>
     <div class="food-list" id="foodList"></div>
+    <div class="hint">${t("carbsApprox")}</div>
     <div class="cart">
       <strong>${t("cartTitle")}</strong>
       <div id="cartChips"></div>
@@ -1025,8 +1055,10 @@
     </span>`).join("") || `<span style="color:#8A8578">—</span>`;
       const total = document.getElementById("cartTotal");
       if (total) total.textContent = cartTotalCarbs() + " g";
+      const fromList = document.getElementById("carbsFromList");
+      if (fromList) fromList.textContent = `${t("carbsFromList")}: ${cartTotalCarbs()} g`;
       const carbsInput = document.getElementById("carbs");
-      if (carbsInput && S.cart.length) { carbsInput.value = cartTotalCarbs(); S.carbs = cartTotalCarbs(); }
+      if (carbsInput && S.cart.length && S.eating) { carbsInput.value = cartTotalCarbs(); S.carbs = cartTotalCarbs(); updateResult(); }
     }
 
     function addFood(f) { S.cart.push({ ...f }); renderFoodList(); }
@@ -1052,6 +1084,8 @@
 
     function onInsulinChange() {
       S.settings.insulinTypeId = document.getElementById("insulinSel").value;
+      // keep stored duration in sync with the selected insulin's default
+      S.settings.insulinDurationHours = insById(S.settings.insulinTypeId).durationHours;
       saveSettings();
       updateHints(); updateResult();
     }
@@ -1065,17 +1099,23 @@
       const ins = insById(S.settings.insulinTypeId);
       const tool = toolById(S.settings.toolId);
       const ih = document.getElementById("insulinHint");
-      if (ih) ih.textContent = `${t("durationShows")} ${ins.durationHours} ${t("hours")}`;
+      if (ih) ih.textContent = `${t("onsetWord")} ${ins.onsetMinutes} ${t("min")} · ${t("peakWord")} ${ins.peakMinutes} ${t("min")} · ${t("durationShows")} ${ins.durationHours} ${t("hours")}`;
       const th = document.getElementById("toolHint");
       if (th) th.textContent = `${t("stepShows")}: ${tool.step} ${t("units")}`;
     }
 
     function fmt1(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+    // at most 2 decimals, trailing zeros dropped (pump 0.05 step can produce float noise)
+    function fmtDose(n) {
+      const r = Math.round(n * 100) / 100;
+      return String(r);
+    }
 
     function updateResult() {
       const card = document.getElementById("resultCard");
       if (!card) return;
       const glucose = num(document.getElementById("glucose")?.value);
+      S.glucose = document.getElementById("glucose")?.value ?? "";
       const carbs = num(document.getElementById("carbs")?.value);
       S.carbs = carbs;
       const target = num(document.getElementById("target")?.value);
@@ -1083,12 +1123,19 @@
       const tool = toolById(s.toolId);
       const ins = insById(s.insulinTypeId);
 
-      // not set up yet
+      // not set up yet (includes missing target glucose)
       if (!settingsReady()) {
-        card.innerHTML = `
+        if (num(S.settings.carbRatio) > 0 && num(S.settings.correctionFactor) > 0 && num(S.settings.targetGlucose) <= 0) {
+          card.innerHTML = `
+      <div class="section-label">${t("resultTitle")}</div>
+      <div class="warning warning-yellow setup-card">${t("targetMissing")}</div>
+      <div class="disclaimer">${t("disclaimer")}</div>`;
+        } else {
+          card.innerHTML = `
       <div class="section-label">${t("resultTitle")}</div>
       <div class="warning warning-yellow setup-card">${t("setupTitle")} — ${t("setupBody")}</div>
       <div class="disclaimer">${t("disclaimer")}</div>`;
+        }
         return;
       }
 
@@ -1101,24 +1148,36 @@
         return;
       }
 
-      const { iob, dur } = computeIob();
-
-      // SAFETY: severe low — never show a number
-      if (glucose < 4.0) {
+      // target must be in a sane range
+      if (target < 4.0 || target > 10.0) {
         card.innerHTML = `
       <div class="section-label">${t("resultTitle")}</div>
-      <div class="warning warning-red"><strong>${t("warnLow")}</strong></div>
+      <div class="warning warning-red">${t("warnTargetRange")}</div>
       <div class="disclaimer">${t("disclaimer")}</div>`;
         return;
       }
 
+      const { iob, dur } = computeIob();
+
+      // SAFETY: severe low (4.4 and below counts) — never show a number
+      if (glucose <= 4.4) {
+        card.innerHTML = `
+      <div class="section-label">${t("resultTitle")}</div>
+      <div class="warning warning-red"><strong>${t("warnLow")}</strong><br>${t("lowTreatment")}</div>
+      <div class="disclaimer">${t("disclaimer")}</div>`;
+        return;
+      }
+
+      // when not eating, the carbs field is ignored completely
+      const effectiveCarbs = S.eating ? carbs : 0;
+
       const { mealDose, correctionDose, rawDose, finalDose } =
-        computeDose(glucose, carbs, target, num(s.carbRatio), num(s.correctionFactor), iob, tool.step);
+        computeDose(glucose, effectiveCarbs, target, num(s.carbRatio), num(s.correctionFactor), iob, tool.step);
 
       const warnings = [];
 
       // below target, not eating: no correction needed
-      if (glucose < target && carbs === 0) {
+      if (glucose < target && effectiveCarbs === 0) {
         warnings.push(`<div class="warning warning-blue">${t("warnNoCorrection")}</div>`);
       }
       // insulin stacking
@@ -1133,33 +1192,42 @@
       }
       // negative raw dose
       if (rawDose < 0) {
-        warnings.push(`<div class="warning warning-mint">${t("warnNegative")}</div>`);
+        warnings.push(`<div class="warning warning-mint">${iob > 0 ? t("warnNegativeIob") : t("warnNegative")}</div>`);
       }
 
-      const stepStr = tool.step < 1 ? String(tool.step) : String(tool.step);
+      const stepStr = String(tool.step);
+      const doseDisplay = fmtDose(finalDose);
+      // avoid a minus sign when IOB rounds to zero
+      const iobRounded = Math.round(iob * 10) / 10;
+      const iobStr = (iobRounded === 0 ? 0 : iobRounded).toFixed(1);
       card.innerHTML = `
     <div class="section-label">${t("resultTitle")}</div>
-    <div class="dose-number">${finalDose}<span class="dose-unit"> ${t("unitsShort")}</span></div>
+    <div class="dose-number">${doseDisplay}<span class="dose-unit"> ${t("unitsShort")}</span></div>
     <div style="margin:10px 0 18px"><span class="pill">${t("pillStep")} ${stepStr} u · ${ins.name}</span></div>
 
     <div class="math-row"><span>${t("mathMeal")}</span><span class="val">${fmt1(mealDose)} u</span></div>
     <div class="math-row"><span>${t("mathCorrection")}</span><span class="val">${fmt1(correctionDose)} u</span></div>
-    <div class="math-row"><span>${t("mathIob")}</span><span class="val">−${fmt1(iob)} u</span></div>
-    <div class="math-row"><span>${t("mathFinal")}</span><span class="val">${finalDose} u</span></div>
+    <div class="math-row"><span>${t("mathIob")}</span><span class="val">${iobStr} u</span></div>
+    <div class="math-row"><span>${t("mathFinal")}</span><span class="val">${doseDisplay} u</span></div>
 
+    ${LOG.length === 0 ? `<div class="hint">${t("iobFromSaved")}</div>` : ""}
     ${warnings.join("")}
     <div class="disclaimer">${t("disclaimer")}</div>
 
-    <button class="save-btn" id="logBtn" style="margin-top:16px;width:100%">${t("logWhen")} → ${t("navLog")}</button>`;
+    <button class="save-btn" id="logBtn" style="margin-top:16px;width:100%">${t("saveDose")}</button>
+    <div class="hint" id="savedNote" style="display:none;color:#22452C;font-weight:600">${t("savedInline")}</div>`;
 
       document.getElementById("logBtn").onclick = () => {
         LOG.unshift({
-          timestamp: Date.now(), glucose, carbs,
+          timestamp: Date.now(), glucose, carbs: effectiveCarbs,
           mealDose, correctionDose, iob, finalDose,
           insulinTypeId: s.insulinTypeId
         });
         saveLog(LOG);
-        nav("log");
+        const note = document.getElementById("savedNote");
+        if (note) note.style.display = "block";
+        const btn = document.getElementById("logBtn");
+        if (btn) btn.disabled = true;
       };
     }
 
@@ -1167,6 +1235,10 @@
     main.addEventListener("input", e => {
       if (["glucose", "carbs", "target"].includes(e.target.id)) updateResult();
       if (e.target.id === "foodSearchInput") renderFoodList();
+    });
+    // persist glucose while typing so switching pages keeps it
+    main.addEventListener("change", e => {
+      if (e.target.id === "glucose") S.glucose = e.target.value;
     });
 
     /* ---------- Foods page ---------- */
@@ -1228,11 +1300,11 @@
     <h1 class="page-title">${t("settingsTitle")}</h1>
     <div class="settings-grid">
       <div class="card" style="margin-bottom:24px">
-        ${fieldHTML("setCarbRatio", t("lblCarbs").replace("Meal carbs (g)", "Carb ratio (g per unit)"), t("hCarbRatio"), s.carbRatio)}
-        ${fieldHTML("setCorrectionFactor", "Correction factor (mmol/L per unit)", t("hCorrection"), s.correctionFactor)}
+        ${fieldHTML("setCarbRatio", t("lblCarbRatio"), t("hCarbRatio"), s.carbRatio)}
+        ${fieldHTML("setCorrectionFactor", t("lblCorrection"), t("hCorrection"), s.correctionFactor)}
         ${fieldHTML("setTarget", t("lblTarget"), t("hTarget"), s.targetGlucose)}
-        ${fieldHTML("setDuration", `Insulin duration (${t("hours")})`, t("hDuration"), s.insulinDurationHours || insById(s.insulinTypeId).durationHours)}
-        ${fieldHTML("setMaxDose", `Max single dose (${t("unitsShort")})`, t("hMaxDose"), s.maxSingleDose)}
+        ${fieldHTML("setDuration", t("lblDuration"), t("hDuration"), s.insulinDurationHours || insById(s.insulinTypeId).durationHours)}
+        ${fieldHTML("setMaxDose", t("lblMaxDose"), t("hMaxDose"), s.maxSingleDose)}
 
         <div class="field">
           <label>${t("navFoods")} — ${t("hCountry").split(".")[0]}</label>
